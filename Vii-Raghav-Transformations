@@ -4,288 +4,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vii-Raghav-Transformations| 90 Day Fitness Program</title>
-<meta name="description" content="Transform your body and lifestyle with ViiRaghav Transformations. Join our 90-day fitness coaching program.">
+<title>ViiRaghav Transformations</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --red: #e21b35;
-  --black: #090909;
-  --panel: #151515;
-  --white: #ffffff;
-  --muted: #aaaaaa;
+  --red:#e21b35;
+  --black:#090909;
+  --panel:#151515;
+  --white:#fff;
+  --muted:#aaa;
+  --border:#303030;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
+* {box-sizing:border-box;margin:0;padding:0}
 body {
-  background: var(--black);
-  color: var(--white);
-  font-family: 'Montserrat', sans-serif;
-  line-height: 1.6;
+  background:var(--black);
+  color:var(--white);
+  font-family:Montserrat,sans-serif;
 }
-
-a { color: inherit; text-decoration: none; }
-
 header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(8,8,8,.96);
-  border-bottom: 1px solid #292929;
-  padding: 15px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#080808;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
 }
-
 .logo {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 32px;
-  letter-spacing: 2px;
+  font-family:"Bebas Neue";
+  font-size:32px;
+  letter-spacing:2px;
 }
-
-.logo span { color: var(--red); }
-
-nav { display: flex; gap: 25px; align-items: center; }
-
-nav a {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
+.logo span {color:var(--red)}
+button {
+  cursor:pointer;
+  border:0;
+  padding:13px 20px;
+  font-weight:800;
+  background:var(--red);
+  color:white;
+  border-radius:3px;
 }
-
-nav a:hover { color: var(--red); }
-
-.btn {
-  display: inline-block;
-  background: var(--red);
-  color: white;
-  padding: 13px 25px;
-  border: none;
-  font-weight: 800;
-  font-size: 12px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: .2s;
+button:hover {opacity:.85}
+button.secondary {background:#292929}
+button.danger {background:#7e1725}
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  background:#202020;
+  border:1px solid #393939;
+  color:white;
+  border-radius:4px;
+  font:inherit;
+  margin-top:7px;
 }
-
-.btn:hover {
-  background: white;
-  color: var(--red);
-  transform: translateY(-2px);
+label {
+  display:block;
+  font-size:12px;
+  color:#bbb;
+  font-weight:700;
+  margin-top:14px;
 }
-
+.container {max-width:1150px;margin:auto;padding:35px 20px}
 .hero {
-  min-height: 620px;
-  padding: 100px 8%;
-  display: flex;
-  align-items: center;
+  min-height:480px;
+  display:flex;
+  align-items:center;
+  padding:70px 8%;
   background:
-    linear-gradient(90deg, rgba(0,0,0,.97), rgba(0,0,0,.55)),
-    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85') center/cover;
+    linear-gradient(90deg,#080808 10%,rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85") center/cover;
 }
-
-.hero-content { max-width: 720px; }
-
-.tag {
-  color: var(--red);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 4px;
-}
-
-h1, h2, h3 {
-  font-family: 'Bebas Neue', sans-serif;
-  line-height: 1.05;
-  letter-spacing: 1px;
-}
-
 .hero h1 {
-  font-size: clamp(55px, 9vw, 105px);
-  margin: 20px 0;
+  font-family:"Bebas Neue";
+  font-size:clamp(55px,9vw,100px);
+  line-height:1;
 }
-
-.hero h1 span { color: var(--red); }
-
-.hero p {
-  color: #cccccc;
-  max-width: 540px;
-  margin-bottom: 30px;
+.hero h1 span {color:var(--red)}
+.hero p {color:#ccc;max-width:550px;margin:20px 0}
+section {padding:65px 8%}
+h2,h3 {font-family:"Bebas Neue";letter-spacing:1px}
+h2 {font-size:45px;margin-bottom:15px}
+h2 span {color:var(--red)}
+.muted {color:var(--muted);line-height:1.8}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
 }
-
-section { padding: 85px 8%; }
-
-.section-title {
-  font-size: clamp(38px, 6vw, 60px);
-  margin: 12px 0 20px;
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:23px;
+  border-radius:7px;
 }
-
-.section-title span { color: var(--red); }
-
-.intro {
-  max-width: 700px;
-  color: var(--muted);
-  margin-bottom: 35px;
+.card h3 {font-size:25px;margin-bottom:10px}
+.card p {font-size:13px;color:var(--muted);line-height:1.7}
+.auth-layout {
+  min-height:75vh;
+  display:grid;
+  place-items:center;
+  padding:30px 15px;
 }
-
-.about-grid, .program-grid, .feature-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
-  align-items: center;
+.auth-card {
+  width:100%;
+  max-width:460px;
+  background:var(--panel);
+  padding:30px;
+  border:1px solid var(--border);
+  border-radius:8px;
 }
-
-.about-image {
-  min-height: 380px;
-  background: url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=80') center/cover;
+.auth-card h2 {font-size:38px}
+.auth-card button {width:100%;margin-top:18px}
+.tabs {display:flex;gap:10px;margin:20px 0}
+.tabs button {flex:1}
+.hidden {display:none!important}
+.dashboard-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
 }
-
-.about-text { padding: 20px; }
-
-.dark-section { background: #111111; }
-
-.program-card, .feature-card {
-  background: var(--panel);
-  padding: 30px;
-  border: 1px solid #292929;
+.stat {
+  background:#181818;
+  border-left:3px solid var(--red);
+  padding:18px;
 }
-
-.program-card h3, .feature-card h3 {
-  font-size: 29px;
-  margin-bottom: 12px;
+.stat strong {
+  display:block;
+  font-family:"Bebas Neue";
+  font-size:32px;
 }
-
-.program-card p, .feature-card p {
-  color: var(--muted);
-  font-size: 14px;
+.stat small {color:var(--muted)}
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
 }
-
-.program-card .number {
-  color: var(--red);
-  font-family: 'Bebas Neue';
-  font-size: 48px;
+.form-grid .full {grid-column:1/-1}
+.notice {
+  padding:13px;
+  background:#251016;
+  border:1px solid #64202c;
+  color:#ffb9c3;
+  margin:15px 0;
+  font-size:13px;
+  border-radius:5px;
 }
-
-.feature-grid { grid-template-columns: repeat(3, 1fr); }
-
-.feature-card { min-height: 190px; }
-
-.feature-icon {
-  color: var(--red);
-  font-size: 28px;
-  margin-bottom: 12px;
+.success {color:#80e0a1}
+.error {color:#ff8998}
+.table-wrap {overflow-x:auto}
+table {width:100%;border-collapse:collapse;font-size:12px}
+td,th {
+  padding:12px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
 }
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
-
-.gallery-grid img {
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-  background: #222;
-}
-
-.gallery-note {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 18px;
-}
-
-.cta {
-  text-align: center;
-  background: linear-gradient(135deg, #a9001b, #e21b35);
-  padding: 75px 8%;
-}
-
-.cta h2 { font-size: clamp(42px, 7vw, 70px); }
-.cta p { margin: 15px auto 25px; max-width: 550px; }
-
-.cta .btn {
-  background: #090909;
-}
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 45px;
-}
-
-.contact-form {
-  display: grid;
-  gap: 14px;
-}
-
-input, select, textarea {
-  width: 100%;
-  background: #181818;
-  border: 1px solid #383838;
-  padding: 15px;
-  color: white;
-  font-family: inherit;
-  outline: none;
-}
-
-input:focus, select:focus, textarea:focus {
-  border-color: var(--red);
-}
-
-textarea { min-height: 110px; resize: vertical; }
-
+th {color:var(--red)}
 footer {
-  background: #050505;
-  padding: 35px 8%;
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
+  background:#050505;
+  text-align:center;
+  padding:30px;
+  color:#888;
+  font-size:12px;
 }
-
-footer strong { color: var(--red); }
-
-.menu-toggle {
-  display: none;
-  background: none;
-  border: 0;
-  color: white;
-  font-size: 25px;
-}
-
-@media(max-width: 800px) {
-  header { padding: 14px 5%; }
-  .menu-toggle { display: block; }
-  nav {
-    display: none;
-    position: absolute;
-    top: 65px;
-    left: 0;
-    width: 100%;
-    padding: 25px;
-    background: #090909;
-    flex-direction: column;
-  }
-  nav.open { display: flex; }
-  .hero { min-height: 550px; padding: 75px 7%; }
-  section { padding: 65px 7%; }
-  .about-grid, .program-grid, .contact-grid {
-    grid-template-columns: 1fr;
-  }
-  .feature-grid, .gallery-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media(max-width: 480px) {
-  .feature-grid, .gallery-grid { grid-template-columns: 1fr; }
-  .gallery-grid img { height: 230px; }
+@media(max-width:600px) {
+  .form-grid {grid-template-columns:1fr}
+  .form-grid .full {grid-column:auto}
+  .hero {min-height:420px}
+  h2 {font-size:36px}
 }
 </style>
 </head>
@@ -293,218 +189,701 @@ footer strong { color: var(--red); }
 <body>
 
 <header>
-  <a href="#" class="logo">VII<span>RAGHAV</span></a>
-  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
-  <nav id="navigation">
-    <a href="#home" onclick="closeMenu()">Home</a>
-    <a href="#about" onclick="closeMenu()">Coach</a>
-    <a href="#program" onclick="closeMenu()">Program</a>
-    <a href="#features" onclick="closeMenu()">Features</a>
-    <a href="#gallery" onclick="closeMenu()">Gallery</a>
-    <a href="#contact" class="btn" onclick="closeMenu()">Join Now</a>
-  </nav>
+  <div class="logo">VII<span>RAGHAV</span></div>
+  <div id="headerActions">
+    <button onclick="showLogin()">CLIENT LOGIN</button>
+  </div>
 </header>
 
-<main>
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="tag">WELCOME TO VIIRAGHAV TRANSFORMATIONS</div>
-    <h1>BUILD YOUR<br><span>BEST VERSION.</span></h1>
-    <p>
-      Stop waiting for the perfect day. Start your transformation today.
-      Build strength, discipline and confidence with a structured 90-day fitness journey.
-    </p>
-    <a href="#contact" class="btn">START YOUR TRANSFORMATION</a>
-  </div>
-</section>
-
-<section id="about">
-  <div class="about-grid">
-    <div class="about-image"></div>
-    <div class="about-text">
-      <div class="tag">YOUR COACH. YOUR JOURNEY.</div>
-      <h2 class="section-title">MEET <span>VIIRAGHAV</span></h2>
-      <p class="intro">
-        Fitness is not just about changing your body.
-        It is about building consistency, discipline and a stronger lifestyle.
-      </p>
-      <p class="intro">
-        ViiRaghav Transformations focuses on personalized fitness guidance,
-        structured workouts, nutrition tracking and measurable progress.
-      </p>
-      <a href="#program" class="btn">EXPLORE THE PROGRAM</a>
-    </div>
-  </div>
-</section>
-
-<section class="dark-section" id="program">
-  <div class="tag">THE 90-DAY CHALLENGE</div>
-  <h2 class="section-title">90 DAYS. <span>ONE MISSION.</span></h2>
-  <p class="intro">
-    A structured fitness journey designed to help you develop better habits
-    and track your progress consistently.
-  </p>
-
-  <div class="program-grid">
-    <div class="program-card">
-      <div class="number">01</div>
-      <h3>BUILD THE FOUNDATION</h3>
-      <p>Understand your starting point, set realistic goals and build your routine.</p>
-    </div>
-    <div class="program-card">
-      <div class="number">02</div>
-      <h3>BUILD CONSISTENCY</h3>
-      <p>Follow your training plan, monitor nutrition and improve daily habits.</p>
-    </div>
-    <div class="program-card">
-      <div class="number">03</div>
-      <h3>TRACK YOUR PROGRESS</h3>
-      <p>Review your progress and make adjustments based on your results.</p>
-    </div>
-    <div class="program-card">
-      <div class="number">04</div>
-      <h3>OWN YOUR RESULTS</h3>
-      <p>Finish your 90-day journey with stronger habits and a clear next goal.</p>
-    </div>
-  </div>
-</section>
-
-<section id="features">
-  <div class="tag">YOUR PROGRESS. YOUR CONTROL.</div>
-  <h2 class="section-title">TRACK EVERY <span>DAY.</span></h2>
-  <p class="intro">
-    Your personal dashboard will help you and your coach monitor your fitness journey.
-  </p>
-
-  <div class="feature-grid">
-    <div class="feature-card">
-      <div class="feature-icon">⚖</div>
-      <h3>WEIGHT TRACKING</h3>
-      <p>Record morning body weight and follow your progress.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🥗</div>
-      <h3>NUTRITION</h3>
-      <p>Track meals, calories, protein and water intake.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🏃</div>
-      <h3>DAILY ACTIVITY</h3>
-      <p>Monitor steps, workouts and daily activity goals.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">📸</div>
-      <h3>PROGRESS PHOTOS</h3>
-      <p>Record your transformation privately and securely.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">📊</div>
-      <h3>PROGRESS REPORTS</h3>
-      <p>Review daily and weekly progress with your coach.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🤝</div>
-      <h3>COACH SUPPORT</h3>
-      <p>Receive guidance and feedback throughout your journey.</p>
-    </div>
-  </div>
-</section>
-
-<section class="dark-section" id="gallery">
-  <div class="tag">REAL EFFORT. REAL PROGRESS.</div>
-  <h2 class="section-title">TRANSFORMATION <span>WALL.</span></h2>
-  <p class="intro">
-    Client transformation photographs will be displayed here only with the
-    client's permission.
-  </p>
-  <div class="gallery-grid">
-    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80" alt="Fitness training">
-    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80" alt="Strength training">
-    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=80" alt="Workout session">
-  </div>
-  <p class="gallery-note">These are fitness images, not actual client before-and-after results.</p>
-</section>
-
-<section class="cta">
-  <h2>YOUR TRANSFORMATION<br>STARTS TODAY.</h2>
-  <p>Take the first step. Tell us your goal and our team will contact you.</p>
-  <a href="#contact" class="btn">ENQUIRE NOW</a>
-</section>
-
-<section id="contact">
-  <div class="contact-grid">
+<!-- PUBLIC HOME -->
+<main id="homePage">
+  <div class="hero">
     <div>
-      <div class="tag">TAKE THE FIRST STEP</div>
-      <h2 class="section-title">JOIN <span>THE JOURNEY.</span></h2>
-      <p class="intro">
-        Submit your details and fitness goal. We will contact you with
-        information about the 90-day program.
+      <p style="color:#e21b35;font-weight:900;letter-spacing:4px">
+        WELCOME TO VIIRAGHAV TRANSFORMATIONS
       </p>
-      <p><strong>Brand:</strong> ViiRaghav Transformations</p>
-      <p><strong>Program:</strong> 90-Day Fitness Transformation</p>
+      <h1>BUILD YOUR<br><span>BEST VERSION.</span></h1>
+      <p>
+        A structured 90-day fitness journey with workout guidance,
+        nutrition tracking and personal progress monitoring.
+      </p>
+      <button onclick="showRegister()">START YOUR TRANSFORMATION</button>
+      <button class="secondary" onclick="showLogin()">CLIENT LOGIN</button>
+    </div>
+  </div>
+
+  <section>
+    <p style="color:#e21b35;font-weight:800">YOUR FITNESS JOURNEY</p>
+    <h2>90 DAYS. <span>ONE MISSION.</span></h2>
+    <p class="muted">
+      Build stronger habits, track your daily progress and work towards
+      your personal fitness goals with ViiRaghav Transformations.
+    </p>
+  </section>
+
+  <section style="background:#111">
+    <h2>YOUR <span>DASHBOARD.</span></h2>
+    <div class="grid">
+      <div class="card"><h3>WEIGHT TRACKING</h3><p>Record your morning weight and monitor changes.</p></div>
+      <div class="card"><h3>MEAL TRACKING</h3><p>Record meals, calories and protein intake.</p></div>
+      <div class="card"><h3>DAILY ACTIVITY</h3><p>Track your steps, water and workouts.</p></div>
+      <div class="card"><h3>PROGRESS REPORTS</h3><p>Review your fitness records with your trainer.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>START YOUR <span>JOURNEY.</span></h2>
+    <p class="muted">Create your client account to access your personal dashboard.</p>
+    <br>
+    <button onclick="showRegister()">REGISTER NOW</button>
+  </section>
+</main>
+
+<!-- LOGIN / REGISTER -->
+<section id="authPage" class="auth-layout hidden">
+  <div class="auth-card">
+    <div class="logo">VII<span>RAGHAV</span></div>
+    <div class="tabs">
+      <button id="loginTab" onclick="showLogin()">LOGIN</button>
+      <button id="registerTab" class="secondary" onclick="showRegister()">REGISTER</button>
     </div>
 
-    <form class="contact-form" id="enquiryForm">
-      <input id="name" type="text" placeholder="Your full name" required>
-      <input id="phone" type="tel" placeholder="Mobile number" maxlength="10" pattern="[0-9]{10}" required>
-      <input id="age" type="number" placeholder="Your age" min="16" max="100" required>
-      <select id="goal" required>
-        <option value="">Select your fitness goal</option>
+    <form id="loginForm">
+      <h2>CLIENT <span>LOGIN</span></h2>
+      <label>Email</label>
+      <input id="loginEmail" type="email" required placeholder="Enter email">
+      <label>Password</label>
+      <input id="loginPassword" type="password" required placeholder="Enter password">
+      <button type="submit">LOGIN TO DASHBOARD</button>
+    </form>
+
+    <form id="registerForm" class="hidden">
+      <h2>JOIN <span>US.</span></h2>
+      <label>Full name</label>
+      <input id="regName" required placeholder="Your full name">
+      <label>Mobile number</label>
+      <input id="regPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+      <label>Email</label>
+      <input id="regEmail" type="email" required placeholder="Your email">
+      <label>Password</label>
+      <input id="regPassword" type="password" minlength="8" required placeholder="Minimum 8 characters">
+      <label>Fitness goal</label>
+      <select id="regGoal" required>
+        <option value="">Select your goal</option>
         <option>Weight Loss</option>
         <option>Muscle Gain</option>
         <option>Fat Loss and Muscle Gain</option>
         <option>General Fitness</option>
       </select>
-      <textarea id="message" placeholder="Tell us about your fitness goal (optional)"></textarea>
-      <button type="submit" class="btn">SUBMIT ENQUIRY</button>
+      <button type="submit">CREATE CLIENT ACCOUNT</button>
     </form>
+
+    <p id="authMessage" class="notice hidden"></p>
+    <button class="secondary" onclick="showHome()" style="width:100%;margin-top:12px">BACK TO HOME</button>
   </div>
 </section>
+
+<!-- CLIENT DASHBOARD -->
+<main id="clientDashboard" class="container hidden">
+  <div class="dashboard-top">
+    <div>
+      <p style="color:var(--red);font-size:12px;font-weight:800">CLIENT DASHBOARD</p>
+      <h2>WELCOME, <span id="clientName">CLIENT</span></h2>
+      <p class="muted">Your daily transformation tracker.</p>
+    </div>
+    <button class="secondary" onclick="logout()">LOGOUT</button>
+  </div>
+
+  <div class="grid">
+    <div class="stat"><small>Today's Weight</small><strong id="weightStat">-- kg</strong></div>
+    <div class="stat"><small>Today's Steps</small><strong id="stepsStat">--</strong></div>
+    <div class="stat"><small>Water Intake</small><strong id="waterStat">-- ml</strong></div>
+    <div class="stat"><small>Protein</small><strong id="proteinStat">-- g</strong></div>
+  </div>
+
+  <br>
+
+  <div class="card">
+    <h2>DAILY <span>CHECK-IN</span></h2>
+    <p class="muted">Enter your daily fitness information.</p>
+
+    <form id="dailyForm">
+      <div class="form-grid">
+        <div>
+          <label>Date</label>
+          <input type="date" id="logDate" required>
+        </div>
+        <div>
+          <label>Morning weight (kg)</label>
+          <input type="number" id="morningWeight" step="0.1" min="1" max="500">
+        </div>
+        <div>
+          <label>Steps</label>
+          <input type="number" id="steps" min="0" max="100000">
+        </div>
+        <div>
+          <label>Water (ml)</label>
+          <input type="number" id="water" min="0" max="15000">
+        </div>
+        <div>
+          <label>Protein (grams)</label>
+          <input type="number" id="protein" min="0" max="1000">
+        </div>
+        <div>
+          <label>Sleep (hours)</label>
+          <input type="number" id="sleep" step="0.5" min="0" max="24">
+        </div>
+        <div class="full">
+          <label>Workout completed?</label>
+          <select id="workout">
+            <option value="false">No</option>
+            <option value="true">Yes</option>
+          </select>
+        </div>
+        <div class="full">
+          <label>Notes</label>
+          <textarea id="dailyNotes" placeholder="How was your day?"></textarea>
+        </div>
+      </div>
+      <br>
+      <button type="submit">SAVE DAILY PROGRESS</button>
+    </form>
+    <p id="dailyMessage"></p>
+  </div>
+
+  <br>
+
+  <div class="card">
+    <h2>MEAL <span>TRACKER</span></h2>
+    <form id="mealForm">
+      <div class="form-grid">
+        <div>
+          <label>Meal type</label>
+          <select id="mealType" required>
+            <option>Breakfast</option>
+            <option>Lunch</option>
+            <option>Snacks</option>
+            <option>Dinner</option>
+          </select>
+        </div>
+        <div>
+          <label>Food description</label>
+          <input id="foodDescription" required placeholder="What did you eat?">
+        </div>
+        <div>
+          <label>Calories</label>
+          <input id="mealCalories" type="number" min="0" required>
+        </div>
+        <div>
+          <label>Protein (g)</label>
+          <input id="mealProtein" type="number" min="0">
+        </div>
+      </div>
+      <br>
+      <button type="submit">ADD MEAL</button>
+    </form>
+    <p id="mealMessage"></p>
+    <div id="mealList"></div>
+  </div>
+</main>
+
+<!-- TRAINER DASHBOARD -->
+<main id="trainerDashboard" class="container hidden">
+  <div class="dashboard-top">
+    <div>
+      <p style="color:var(--red);font-size:12px;font-weight:800">STAFF CONTROL PANEL</p>
+      <h2>TRAINER <span>DASHBOARD</span></h2>
+      <p class="muted">Client activity and progress records.</p>
+    </div>
+    <button class="secondary" onclick="logout()">LOGOUT</button>
+  </div>
+
+  <div class="grid">
+    <div class="stat"><small>Total clients loaded</small><strong id="clientCount">0</strong></div>
+    <div class="stat"><small>Recent progress records</small><strong id="logCount">0</strong></div>
+  </div>
+
+  <br>
+  <div class="card">
+    <h2>CLIENT <span>LIST</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Phone</th><th>Email / ID</th><th>Role</th></tr></thead>
+        <tbody id="clientTable"></tbody>
+      </table>
+    </div>
+    <p id="staffMessage" class="notice hidden"></p>
+  </div>
+
+  <br>
+  <div class="card">
+    <h2>RECENT <span>DAILY LOGS</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Client ID</th><th>Weight</th><th>Steps</th><th>Water</th><th>Workout</th></tr>
+        </thead>
+        <tbody id="logsTable"></tbody>
+      </table>
+    </div>
+  </div>
 </main>
 
 <footer>
   <div class="logo">VII<span>RAGHAV</span></div>
-  <p>TRANSFORMATIONS</p>
-  <p>90 DAYS. ONE TRANSFORMATION. A NEW YOU.</p>
-  <br>
-  <p>© <span id="year"></span> ViiRaghav Transformations. All rights reserved.</p>
+  <p>TRANSFORMATIONS | 90 DAYS. ONE MISSION.</p>
+  <p>© <span id="year"></span> ViiRaghav Transformations</p>
 </footer>
 
 <script>
-function toggleMenu() {
-  document.getElementById("navigation").classList.toggle("open");
+/* =====================================
+   VIIRAGHAV TRANSFORMATIONS
+   SUPABASE CONFIGURATION
+===================================== */
+
+const SUPABASE_URL = "https://odynfpxabslmjcfuhurn.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_NZFuEBw5eLhV2qHgVkyEFg_I4P0BGCe";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+let currentUser = null;
+let currentProfile = null;
+
+const $ = id => document.getElementById(id);
+
+function today() {
+  const d = new Date();
+  const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 10);
 }
 
-function closeMenu() {
-  document.getElementById("navigation").classList.remove("open");
+$("year").textContent = new Date().getFullYear();
+$("logDate").value = today();
+
+function hideAll() {
+  ["homePage","authPage","clientDashboard","trainerDashboard"].forEach(id => {
+    $(id).classList.add("hidden");
+  });
 }
 
-document.getElementById("year").textContent = new Date().getFullYear();
+function showHome() {
+  hideAll();
+  $("homePage").classList.remove("hidden");
+}
 
-document.getElementById("enquiryForm").addEventListener("submit", function(event) {
+function showLogin() {
+  hideAll();
+  $("authPage").classList.remove("hidden");
+  $("loginForm").classList.remove("hidden");
+  $("registerForm").classList.add("hidden");
+  $("loginTab").classList.remove("secondary");
+  $("registerTab").classList.add("secondary");
+  $("authMessage").classList.add("hidden");
+}
+
+function showRegister() {
+  hideAll();
+  $("authPage").classList.remove("hidden");
+  $("registerForm").classList.remove("hidden");
+  $("loginForm").classList.add("hidden");
+  $("registerTab").classList.remove("secondary");
+  $("loginTab").classList.add("secondary");
+  $("authMessage").classList.add("hidden");
+}
+
+function message(id, text, error=false) {
+  const el = $(id);
+  el.textContent = text;
+  el.className = error ? "error" : "success";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+/* =====================================
+   AUTHENTICATION
+===================================== */
+
+$("registerForm").addEventListener("submit", async event => {
   event.preventDefault();
 
-  const name = document.getElementById("name").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const age = document.getElementById("age").value;
-  const goal = document.getElementById("goal").value;
-  const message = document.getElementById("message").value.trim();
+  const name = $("regName").value.trim();
+  const phone = $("regPhone").value.trim();
+  const email = $("regEmail").value.trim();
+  const password = $("regPassword").value;
+  const goal = $("regGoal").value;
 
   if (!/^[0-9]{10}$/.test(phone)) {
-    alert("Please enter a valid 10-digit mobile number.");
+    message("authMessage","Enter a valid 10-digit mobile number.",true);
     return;
   }
 
-  const text =
-    "ViiRaghav Transformations enquiry%0A" +
-    "Name: " + encodeURIComponent(name) + "%0A" +
-    "Phone: " + encodeURIComponent(phone) + "%0A" +
-    "Age: " + encodeURIComponent(age) + "%0A" +
-    "Goal: " + encodeURIComponent(goal) + "%0A" +
-    "Message: " + encodeURIComponent(message);
+  const button = $("registerForm").querySelector("button[type=submit]");
+  button.disabled = true;
+  button.textContent = "CREATING ACCOUNT...";
 
-  alert("Your enquiry form is ready. WhatsApp connection will be activated after you provide your business WhatsApp number.");
+  try {
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: name,
+          phone: phone,
+          fitness_goal: goal
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      currentUser = data.user;
+      await loadDashboard();
+    } else {
+      message(
+        "authMessage",
+        "Registration submitted. Check your email for the confirmation link, then log in."
+      );
+      $("registerForm").reset();
+    }
+  } catch (error) {
+    message("authMessage",error.message,true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "CREATE CLIENT ACCOUNT";
+  }
 });
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = $("loginForm").querySelector("button[type=submit]");
+  button.disabled = true;
+  button.textContent = "LOGGING IN...";
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email: $("loginEmail").value.trim(),
+      password: $("loginPassword").value
+    });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+    await loadDashboard();
+  } catch (error) {
+    message("authMessage",error.message,true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "LOGIN TO DASHBOARD";
+  }
+});
+
+/* =====================================
+   PROFILE AND ROLE
+===================================== */
+
+async function loadDashboard() {
+  hideAll();
+
+  const { data: userData, error: userError } = await db.auth.getUser();
+
+  if (userError || !userData.user) {
+    showLogin();
+    return;
+  }
+
+  currentUser = userData.user;
+
+  const { data: profile, error } = await db
+    .from("profiles")
+    .select("*")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    showLogin();
+    alert("Could not load profile: " + error.message);
+    return;
+  }
+
+  currentProfile = profile;
+
+  const role = profile?.role || "client";
+
+  if (role === "admin" || role === "trainer") {
+    $("trainerDashboard").classList.remove("hidden");
+    await loadTrainerDashboard();
+  } else {
+    $("clientDashboard").classList.remove("hidden");
+
+    const name =
+      profile?.full_name ||
+      currentUser.user_metadata?.full_name ||
+      currentUser.email;
+
+    $("clientName").textContent = name.toUpperCase();
+
+    await loadDailyProgress();
+    await loadMeals();
+  }
+
+  $("headerActions").innerHTML =
+    '<button class="secondary" onclick="logout()">LOGOUT</button>';
+}
+
+/* =====================================
+   CLIENT DAILY PROGRESS
+===================================== */
+
+$("dailyForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!currentUser) return;
+
+  const payload = {
+    user_id: currentUser.id,
+    log_date: $("logDate").value,
+    morning_weight_kg: numberOrNull("morningWeight"),
+    steps: numberOrNull("steps"),
+    water_ml: numberOrNull("water"),
+    protein_g: numberOrNull("protein"),
+    sleep_hours: numberOrNull("sleep"),
+    workout_completed: $("workout").value === "true",
+    notes: $("dailyNotes").value.trim()
+  };
+
+  try {
+    const { error } = await db
+      .from("daily_logs")
+      .upsert(payload, { onConflict: "user_id,log_date" });
+
+    if (error) throw error;
+
+    message("dailyMessage","Daily progress saved successfully.");
+    await loadDailyProgress();
+  } catch (error) {
+    message("dailyMessage","Unable to save: " + error.message,true);
+  }
+});
+
+function numberOrNull(id) {
+  const value = $(id).value;
+  return value === "" ? null : Number(value);
+}
+
+async function loadDailyProgress() {
+  const { data, error } = await db
+    .from("daily_logs")
+    .select("*")
+    .eq("user_id",currentUser.id)
+    .eq("log_date",today())
+    .maybeSingle();
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  if (!data) {
+    $("weightStat").textContent = "-- kg";
+    $("stepsStat").textContent = "--";
+    $("waterStat").textContent = "-- ml";
+    $("proteinStat").textContent = "-- g";
+    return;
+  }
+
+  $("weightStat").textContent =
+    data.morning_weight_kg ?? "--" + " kg";
+
+  if (data.morning_weight_kg != null)
+    $("weightStat").textContent = data.morning_weight_kg + " kg";
+
+  $("stepsStat").textContent = data.steps ?? "--";
+  $("waterStat").textContent = (data.water_ml ?? "--") + " ml";
+  $("proteinStat").textContent = (data.protein_g ?? "--") + " g";
+
+  $("logDate").value = data.log_date || today();
+  $("morningWeight").value = data.morning_weight_kg ?? "";
+  $("steps").value = data.steps ?? "";
+  $("water").value = data.water_ml ?? "";
+  $("protein").value = data.protein_g ?? "";
+  $("sleep").value = data.sleep_hours ?? "";
+  $("workout").value = data.workout_completed ? "true" : "false";
+  $("dailyNotes").value = data.notes ?? "";
+}
+
+/* =====================================
+   MEAL TRACKING
+===================================== */
+
+$("mealForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const payload = {
+    user_id: currentUser.id,
+    log_date: today(),
+    meal_type: $("mealType").value,
+    food_description: $("foodDescription").value.trim(),
+    calories: numberOrNull("mealCalories"),
+    protein_g: numberOrNull("mealProtein")
+  };
+
+  try {
+    const { error } = await db.from("meal_logs").insert(payload);
+    if (error) throw error;
+
+    $("mealForm").reset();
+    message("mealMessage","Meal added successfully.");
+    await loadMeals();
+  } catch (error) {
+    message("mealMessage","Unable to add meal: " + error.message,true);
+  }
+});
+
+async function loadMeals() {
+  const { data, error } = await db
+    .from("meal_logs")
+    .select("*")
+    .eq("user_id",currentUser.id)
+    .eq("log_date",today())
+    .order("created_at",{ascending:false});
+
+  if (error) {
+    $("mealList").textContent = "Meal history: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    $("mealList").innerHTML = '<p class="muted">No meals recorded today.</p>';
+    return;
+  }
+
+  $("mealList").innerHTML = data.map(meal => `
+    <div class="card" style="margin-top:10px">
+      <strong>${escapeHTML(meal.meal_type)}</strong>
+      <p>${escapeHTML(meal.food_description)}</p>
+      <small class="muted">
+        ${escapeHTML(meal.calories ?? 0)} calories |
+        ${escapeHTML(meal.protein_g ?? 0)} g protein
+      </small>
+    </div>
+  `).join("");
+}
+
+/* =====================================
+   TRAINER / ADMIN DASHBOARD
+===================================== */
+
+async function loadTrainerDashboard() {
+  const staffMessage = $("staffMessage");
+  staffMessage.classList.add("hidden");
+
+  try {
+    const { data: clients, error: profileError } = await db
+      .from("profiles")
+      .select("*")
+      .eq("role","client")
+      .order("created_at",{ascending:false})
+      .limit(200);
+
+    if (profileError) throw profileError;
+
+    $("clientCount").textContent = clients.length;
+
+    $("clientTable").innerHTML = clients.map(client => `
+      <tr>
+        <td>${escapeHTML(client.full_name || "Client")}</td>
+        <td>${escapeHTML(client.phone || "-")}</td>
+        <td>${escapeHTML(client.email || client.id)}</td>
+        <td>${escapeHTML(client.role)}</td>
+      </tr>
+    `).join("") || '<tr><td colspan="4">No clients found.</td></tr>';
+
+    const { data: logs, error: logsError } = await db
+      .from("daily_logs")
+      .select("*")
+      .order("log_date",{ascending:false})
+      .limit(100);
+
+    if (logsError) throw logsError;
+
+    $("logCount").textContent = logs.length;
+
+    $("logsTable").innerHTML = logs.map(log => `
+      <tr>
+        <td>${escapeHTML(log.log_date)}</td>
+        <td>${escapeHTML(log.user_id)}</td>
+        <td>${escapeHTML(log.morning_weight_kg ?? "-")}</td>
+        <td>${escapeHTML(log.steps ?? "-")}</td>
+        <td>${escapeHTML(log.water_ml ?? "-")}</td>
+        <td>${log.workout_completed ? "Yes" : "No"}</td>
+      </tr>
+    `).join("") || '<tr><td colspan="6">No daily logs found.</td></tr>';
+
+  } catch (error) {
+    staffMessage.textContent =
+      "Unable to load staff records: " + error.message;
+    staffMessage.classList.remove("hidden");
+  }
+}
+
+/* =====================================
+   LOGOUT AND SESSION RESTORE
+===================================== */
+
+async function logout() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  currentUser = null;
+  currentProfile = null;
+  $("headerActions").innerHTML =
+    '<button onclick="showLogin()">CLIENT LOGIN</button>';
+
+  showHome();
+}
+
+db.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT") {
+    currentUser = null;
+    currentProfile = null;
+  }
+});
+
+async function startApp() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    console.error(error);
+    showHome();
+    return;
+  }
+
+  if (data.session) {
+    await loadDashboard();
+  } else {
+    showHome();
+  }
+}
+
+startApp();
 </script>
 
 </body>
