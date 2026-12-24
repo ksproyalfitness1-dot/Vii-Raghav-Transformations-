@@ -7,182 +7,61 @@
 <title>ViiRaghav Transformations</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --red:#e21b35;
-  --black:#090909;
-  --panel:#151515;
-  --white:#fff;
-  --muted:#aaa;
-  --border:#303030;
-}
-* {box-sizing:border-box;margin:0;padding:0}
-body {
-  background:var(--black);
-  color:var(--white);
-  font-family:Montserrat,sans-serif;
-}
-header {
-  padding:17px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:#080808;
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-.logo {
-  font-family:"Bebas Neue";
-  font-size:32px;
-  letter-spacing:2px;
-}
-.logo span {color:var(--red)}
-button {
-  cursor:pointer;
-  border:0;
-  padding:13px 20px;
-  font-weight:800;
-  background:var(--red);
-  color:white;
-  border-radius:3px;
-}
-button:hover {opacity:.85}
-button.secondary {background:#292929}
-button.danger {background:#7e1725}
-input,select,textarea {
-  width:100%;
-  padding:13px;
-  background:#202020;
-  border:1px solid #393939;
-  color:white;
-  border-radius:4px;
-  font:inherit;
-  margin-top:7px;
-}
-label {
-  display:block;
-  font-size:12px;
-  color:#bbb;
-  font-weight:700;
-  margin-top:14px;
-}
-.container {max-width:1150px;margin:auto;padding:35px 20px}
-.hero {
-  min-height:480px;
-  display:flex;
-  align-items:center;
-  padding:70px 8%;
-  background:
-    linear-gradient(90deg,#080808 10%,rgba(0,0,0,.55)),
-    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85") center/cover;
-}
-.hero h1 {
-  font-family:"Bebas Neue";
-  font-size:clamp(55px,9vw,100px);
-  line-height:1;
-}
-.hero h1 span {color:var(--red)}
-.hero p {color:#ccc;max-width:550px;margin:20px 0}
-section {padding:65px 8%}
-h2,h3 {font-family:"Bebas Neue";letter-spacing:1px}
-h2 {font-size:45px;margin-bottom:15px}
-h2 span {color:var(--red)}
-.muted {color:var(--muted);line-height:1.8}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-}
-.card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:23px;
-  border-radius:7px;
-}
-.card h3 {font-size:25px;margin-bottom:10px}
-.card p {font-size:13px;color:var(--muted);line-height:1.7}
-.auth-layout {
-  min-height:75vh;
-  display:grid;
-  place-items:center;
-  padding:30px 15px;
-}
-.auth-card {
-  width:100%;
-  max-width:460px;
-  background:var(--panel);
-  padding:30px;
-  border:1px solid var(--border);
-  border-radius:8px;
-}
-.auth-card h2 {font-size:38px}
-.auth-card button {width:100%;margin-top:18px}
-.tabs {display:flex;gap:10px;margin:20px 0}
-.tabs button {flex:1}
-.hidden {display:none!important}
-.dashboard-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-  margin-bottom:25px;
-}
-.stat {
-  background:#181818;
-  border-left:3px solid var(--red);
-  padding:18px;
-}
-.stat strong {
-  display:block;
-  font-family:"Bebas Neue";
-  font-size:32px;
-}
-.stat small {color:var(--muted)}
-.form-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.form-grid .full {grid-column:1/-1}
-.notice {
-  padding:13px;
-  background:#251016;
-  border:1px solid #64202c;
-  color:#ffb9c3;
-  margin:15px 0;
-  font-size:13px;
-  border-radius:5px;
-}
-.success {color:#80e0a1}
-.error {color:#ff8998}
-.table-wrap {overflow-x:auto}
-table {width:100%;border-collapse:collapse;font-size:12px}
-td,th {
-  padding:12px;
-  border-bottom:1px solid var(--border);
-  text-align:left;
-}
-th {color:var(--red)}
-footer {
-  background:#050505;
-  text-align:center;
-  padding:30px;
-  color:#888;
-  font-size:12px;
-}
-@media(max-width:600px) {
-  .form-grid {grid-template-columns:1fr}
-  .form-grid .full {grid-column:auto}
-  .hero {min-height:420px}
-  h2 {font-size:36px}
-}
+:root{--red:#e21b35;--black:#090909;--panel:#151515;--white:#fff;--muted:#aaa;--border:#303030}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--white);font-family:Montserrat,sans-serif}
+header{padding:17px 6%;display:flex;justify-content:space-between;align-items:center;background:#080808;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.logo{font-family:"Bebas Neue";font-size:32px;letter-spacing:2px}
+.logo span,h2 span,.hero h1 span{color:var(--red)}
+button{cursor:pointer;border:0;padding:13px 20px;font-weight:800;background:var(--red);color:white;border-radius:3px;font-family:inherit}
+button:hover{opacity:.85}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{background:#292929}
+button.danger{background:#7e1725}
+input,select,textarea{width:100%;padding:13px;background:#202020;border:1px solid #393939;color:white;border-radius:4px;font:inherit;margin-top:7px}
+label{display:block;font-size:12px;color:#bbb;font-weight:700;margin-top:14px}
+.container{max-width:1150px;margin:auto;padding:35px 20px}
+.hero{min-height:480px;display:flex;align-items:center;padding:70px 8%;background:linear-gradient(90deg,#080808 10%,rgba(0,0,0,.55)),url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85") center/cover}
+.hero h1{font-family:"Bebas Neue";font-size:clamp(55px,9vw,100px);line-height:1}
+.hero p{color:#ccc;max-width:550px;margin:20px 0;line-height:1.8}
+section{padding:65px 8%}
+h2,h3{font-family:"Bebas Neue";letter-spacing:1px}
+h2{font-size:45px;margin-bottom:15px}
+.muted{color:var(--muted);line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--border);padding:23px;border-radius:7px}
+.card h3{font-size:25px;margin-bottom:10px}
+.card p{font-size:13px;color:var(--muted);line-height:1.7}
+.price{font-family:"Bebas Neue";font-size:36px;color:var(--red);margin:12px 0}
+.auth-layout{min-height:75vh;display:grid;place-items:center;padding:30px 15px}
+.auth-card{width:100%;max-width:460px;background:var(--panel);padding:30px;border:1px solid var(--border);border-radius:8px}
+.auth-card h2{font-size:38px}
+.auth-card button[type=submit]{width:100%;margin-top:18px}
+.tabs{display:flex;gap:10px;margin:20px 0}
+.tabs button{flex:1}
+.hidden{display:none!important}
+.dashboard-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.stat{background:#181818;border-left:3px solid var(--red);padding:18px}
+.stat strong{display:block;font-family:"Bebas Neue";font-size:32px}
+.stat small{color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form-grid .full{grid-column:1/-1}
+.notice{padding:13px;background:#251016;border:1px solid #64202c;color:#ffb9c3;margin:15px 0;font-size:13px;border-radius:5px}
+.success{color:#80e0a1;margin-top:12px}
+.error{color:#ff8998;margin-top:12px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:var(--red)}
+.table-wrap button{padding:8px 10px;margin:3px;font-size:11px}
+.small-select{min-width:115px;padding:8px;font-size:11px}
+.whatsapp{display:inline-block;text-decoration:none;background:#168b50;color:#fff;padding:13px 20px;font-weight:800;border-radius:3px;margin:8px 5px}
+footer{background:#050505;text-align:center;padding:30px;color:#888;font-size:12px}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.hero{min-height:420px}h2{font-size:36px}header{padding:14px 4%}.logo{font-size:27px}}
 </style>
 </head>
 
@@ -195,19 +74,15 @@ footer {
   </div>
 </header>
 
-<!-- PUBLIC HOME -->
+<!-- PUBLIC WEBSITE -->
 <main id="homePage">
+
   <div class="hero">
     <div>
-      <p style="color:#e21b35;font-weight:900;letter-spacing:4px">
-        WELCOME TO VIIRAGHAV TRANSFORMATIONS
-      </p>
+      <p style="color:#e21b35;font-weight:900;letter-spacing:4px">WELCOME TO VIIRAGHAV TRANSFORMATIONS</p>
       <h1>BUILD YOUR<br><span>BEST VERSION.</span></h1>
-      <p>
-        A structured 90-day fitness journey with workout guidance,
-        nutrition tracking and personal progress monitoring.
-      </p>
-      <button onclick="showRegister()">START YOUR TRANSFORMATION</button>
+      <p>Personalised online and offline coaching with workout guidance, nutrition tracking and personal progress monitoring.</p>
+      <button onclick="scrollToSection('packages')">VIEW PACKAGES</button>
       <button class="secondary" onclick="showLogin()">CLIENT LOGIN</button>
     </div>
   </div>
@@ -215,31 +90,111 @@ footer {
   <section>
     <p style="color:#e21b35;font-weight:800">YOUR FITNESS JOURNEY</p>
     <h2>90 DAYS. <span>ONE MISSION.</span></h2>
-    <p class="muted">
-      Build stronger habits, track your daily progress and work towards
-      your personal fitness goals with ViiRaghav Transformations.
-    </p>
+    <p class="muted">Build stronger habits, improve your fitness and work towards your personal goals with structured coaching and progress monitoring.</p>
   </section>
 
   <section style="background:#111">
-    <h2>YOUR <span>DASHBOARD.</span></h2>
+    <h2>YOUR <span>TRANSFORMATION.</span></h2>
     <div class="grid">
       <div class="card"><h3>WEIGHT TRACKING</h3><p>Record your morning weight and monitor changes.</p></div>
       <div class="card"><h3>MEAL TRACKING</h3><p>Record meals, calories and protein intake.</p></div>
-      <div class="card"><h3>DAILY ACTIVITY</h3><p>Track your steps, water and workouts.</p></div>
-      <div class="card"><h3>PROGRESS REPORTS</h3><p>Review your fitness records with your trainer.</p></div>
+      <div class="card"><h3>DAILY ACTIVITY</h3><p>Track steps, water, sleep and workouts.</p></div>
+      <div class="card"><h3>PERSONAL GUIDANCE</h3><p>Monitor progress with your coach.</p></div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages">
+    <p style="color:var(--red);font-weight:800">CHOOSE YOUR COACHING</p>
+    <h2>OUR <span>PACKAGES.</span></h2>
+    <p class="muted">Choose the coaching plan that matches your fitness goals.</p>
+    <br>
+
+    <div class="grid">
+      <div class="card">
+        <h3>ONLINE MONTHLY</h3>
+        <div class="price">₹8,999</div>
+        <p>One month personalised online coaching.</p>
+        <button onclick="choosePackage('Online - 1 Month')">ENQUIRE NOW</button>
+      </div>
+
+      <div class="card">
+        <h3>OFFLINE MONTHLY</h3>
+        <div class="price">₹14,999</div>
+        <p>One month in-person personal coaching.</p>
+        <button onclick="choosePackage('Offline - 1 Month')">ENQUIRE NOW</button>
+      </div>
+
+      <div class="card">
+        <h3>ONLINE 3 MONTHS</h3>
+        <div class="price">₹25,000</div>
+        <p>Three months structured online coaching.</p>
+        <button onclick="choosePackage('Online - 3 Months')">ENQUIRE NOW</button>
+      </div>
+
+      <div class="card">
+        <h3>OFFLINE 3 MONTHS</h3>
+        <div class="price">₹42,999</div>
+        <p>Three months in-person personal coaching.</p>
+        <button onclick="choosePackage('Offline - 3 Months')">ENQUIRE NOW</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENQUIRY FORM -->
+  <section style="background:#111" id="enquiry">
+    <h2>START YOUR <span>JOURNEY.</span></h2>
+    <p class="muted">Submit your details. Our coach will contact you to discuss your package and next steps.</p>
+
+    <div class="card" style="max-width:650px;margin-top:20px">
+      <form id="enquiryForm">
+        <label>Full name</label>
+        <input id="enqName" required maxlength="100" placeholder="Your full name">
+
+        <label>Mobile number</label>
+        <input id="enqPhone" required type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+
+        <label>Email (optional)</label>
+        <input id="enqEmail" type="email" placeholder="Your email address">
+
+        <label>Coaching type</label>
+        <select id="enqType" required>
+          <option value="">Choose coaching type</option>
+          <option>Online</option>
+          <option>Offline</option>
+        </select>
+
+        <label>Package</label>
+        <select id="enqPackage" required>
+          <option value="">Select package</option>
+          <option>Online - 1 Month</option>
+          <option>Offline - 1 Month</option>
+          <option>Online - 3 Months</option>
+          <option>Offline - 3 Months</option>
+        </select>
+
+        <label>Your fitness goal / message</label>
+        <textarea id="enqMessage" maxlength="1000" placeholder="Tell us about your fitness goal"></textarea>
+
+        <br><br>
+        <button id="enquirySubmit" type="submit">SUBMIT ENQUIRY</button>
+      </form>
+      <p id="enquiryMessage"></p>
+
+      <p class="muted" style="margin-top:15px">You can also contact the coach directly.</p>
+      <a class="whatsapp" href="https://wa.me/919108800723" target="_blank" rel="noopener">CHAT ON WHATSAPP</a>
     </div>
   </section>
 
   <section>
-    <h2>START YOUR <span>JOURNEY.</span></h2>
-    <p class="muted">Create your client account to access your personal dashboard.</p>
+    <h2>READY TO <span>TRANSFORM?</span></h2>
+    <p class="muted">Your journey starts with one decision. Contact us today.</p>
     <br>
-    <button onclick="showRegister()">REGISTER NOW</button>
+    <button onclick="scrollToSection('enquiry')">CONTACT COACH</button>
   </section>
 </main>
 
-<!-- LOGIN / REGISTER -->
+<!-- AUTH -->
 <section id="authPage" class="auth-layout hidden">
   <div class="auth-card">
     <div class="logo">VII<span>RAGHAV</span></div>
@@ -260,7 +215,7 @@ footer {
     <form id="registerForm" class="hidden">
       <h2>JOIN <span>US.</span></h2>
       <label>Full name</label>
-      <input id="regName" required placeholder="Your full name">
+      <input id="regName" required maxlength="100" placeholder="Your full name">
       <label>Mobile number</label>
       <input id="regPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
       <label>Email</label>
@@ -302,48 +257,21 @@ footer {
   </div>
 
   <br>
-
   <div class="card">
     <h2>DAILY <span>CHECK-IN</span></h2>
     <p class="muted">Enter your daily fitness information.</p>
-
     <form id="dailyForm">
       <div class="form-grid">
-        <div>
-          <label>Date</label>
-          <input type="date" id="logDate" required>
+        <div><label>Date</label><input type="date" id="logDate" required></div>
+        <div><label>Morning weight (kg)</label><input type="number" id="morningWeight" step="0.1" min="1" max="500"></div>
+        <div><label>Steps</label><input type="number" id="steps" min="0" max="100000"></div>
+        <div><label>Water (ml)</label><input type="number" id="water" min="0" max="15000"></div>
+        <div><label>Protein (grams)</label><input type="number" id="protein" min="0" max="1000"></div>
+        <div><label>Sleep (hours)</label><input type="number" id="sleep" step="0.5" min="0" max="24"></div>
+        <div class="full"><label>Workout completed?</label>
+          <select id="workout"><option value="false">No</option><option value="true">Yes</option></select>
         </div>
-        <div>
-          <label>Morning weight (kg)</label>
-          <input type="number" id="morningWeight" step="0.1" min="1" max="500">
-        </div>
-        <div>
-          <label>Steps</label>
-          <input type="number" id="steps" min="0" max="100000">
-        </div>
-        <div>
-          <label>Water (ml)</label>
-          <input type="number" id="water" min="0" max="15000">
-        </div>
-        <div>
-          <label>Protein (grams)</label>
-          <input type="number" id="protein" min="0" max="1000">
-        </div>
-        <div>
-          <label>Sleep (hours)</label>
-          <input type="number" id="sleep" step="0.5" min="0" max="24">
-        </div>
-        <div class="full">
-          <label>Workout completed?</label>
-          <select id="workout">
-            <option value="false">No</option>
-            <option value="true">Yes</option>
-          </select>
-        </div>
-        <div class="full">
-          <label>Notes</label>
-          <textarea id="dailyNotes" placeholder="How was your day?"></textarea>
-        </div>
+        <div class="full"><label>Notes</label><textarea id="dailyNotes" placeholder="How was your day?"></textarea></div>
       </div>
       <br>
       <button type="submit">SAVE DAILY PROGRESS</button>
@@ -352,32 +280,16 @@ footer {
   </div>
 
   <br>
-
   <div class="card">
     <h2>MEAL <span>TRACKER</span></h2>
     <form id="mealForm">
       <div class="form-grid">
-        <div>
-          <label>Meal type</label>
-          <select id="mealType" required>
-            <option>Breakfast</option>
-            <option>Lunch</option>
-            <option>Snacks</option>
-            <option>Dinner</option>
-          </select>
+        <div><label>Meal type</label>
+          <select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select>
         </div>
-        <div>
-          <label>Food description</label>
-          <input id="foodDescription" required placeholder="What did you eat?">
-        </div>
-        <div>
-          <label>Calories</label>
-          <input id="mealCalories" type="number" min="0" required>
-        </div>
-        <div>
-          <label>Protein (g)</label>
-          <input id="mealProtein" type="number" min="0">
-        </div>
+        <div><label>Food description</label><input id="foodDescription" required placeholder="What did you eat?"></div>
+        <div><label>Calories</label><input id="mealCalories" type="number" min="0" required></div>
+        <div><label>Protein (g)</label><input id="mealProtein" type="number" min="0"></div>
       </div>
       <br>
       <button type="submit">ADD MEAL</button>
@@ -387,28 +299,44 @@ footer {
   </div>
 </main>
 
-<!-- TRAINER DASHBOARD -->
+<!-- STAFF DASHBOARD -->
 <main id="trainerDashboard" class="container hidden">
   <div class="dashboard-top">
     <div>
-      <p style="color:var(--red);font-size:12px;font-weight:800">STAFF CONTROL PANEL</p>
-      <h2>TRAINER <span>DASHBOARD</span></h2>
-      <p class="muted">Client activity and progress records.</p>
+      <p style="color:var(--red);font-size:12px;font-weight:800">PRIVATE STAFF CONTROL PANEL</p>
+      <h2>COACH <span>DASHBOARD</span></h2>
+      <p class="muted">Manage enquiries, clients and daily progress.</p>
     </div>
     <button class="secondary" onclick="logout()">LOGOUT</button>
   </div>
 
   <div class="grid">
-    <div class="stat"><small>Total clients loaded</small><strong id="clientCount">0</strong></div>
+    <div class="stat"><small>Total clients</small><strong id="clientCount">0</strong></div>
+    <div class="stat"><small>Pending approvals</small><strong id="pendingCount">0</strong></div>
+    <div class="stat"><small>New enquiries</small><strong id="enquiryCount">0</strong></div>
     <div class="stat"><small>Recent progress records</small><strong id="logCount">0</strong></div>
   </div>
 
   <br>
   <div class="card">
-    <h2>CLIENT <span>LIST</span></h2>
+    <h2>NEW <span>ENQUIRIES</span></h2>
+    <p class="muted">Contact prospective clients and update their enquiry status.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Name</th><th>Phone</th><th>Email / ID</th><th>Role</th></tr></thead>
+        <thead><tr><th>Name</th><th>Phone</th><th>Package</th><th>Message</th><th>Status</th><th>WhatsApp</th></tr></thead>
+        <tbody id="enquiryTable"></tbody>
+      </table>
+    </div>
+    <p id="enquiryStaffMessage" class="notice hidden"></p>
+  </div>
+
+  <br>
+  <div class="card">
+    <h2>CLIENT <span>APPROVAL</span></h2>
+    <p class="muted">Approve clients only after you confirm their coaching package and payment arrangements.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Phone</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
         <tbody id="clientTable"></tbody>
       </table>
     </div>
@@ -420,9 +348,7 @@ footer {
     <h2>RECENT <span>DAILY LOGS</span></h2>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr><th>Date</th><th>Client ID</th><th>Weight</th><th>Steps</th><th>Water</th><th>Workout</th></tr>
-        </thead>
+        <thead><tr><th>Date</th><th>Client ID</th><th>Weight</th><th>Steps</th><th>Water</th><th>Workout</th></tr></thead>
         <tbody id="logsTable"></tbody>
       </table>
     </div>
@@ -432,50 +358,47 @@ footer {
 <footer>
   <div class="logo">VII<span>RAGHAV</span></div>
   <p>TRANSFORMATIONS | 90 DAYS. ONE MISSION.</p>
+  <p>Contact: 9108800723</p>
   <p>© <span id="year"></span> ViiRaghav Transformations</p>
 </footer>
 
 <script>
-/* =====================================
-   VIIRAGHAV TRANSFORMATIONS
-   SUPABASE CONFIGURATION
-===================================== */
-
+/* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://odynfpxabslmjcfuhurn.supabase.co";
-
 const SUPABASE_ANON_KEY = "sb_publishable_NZFuEBw5eLhV2qHgVkyEFg_I4P0BGCe";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
 let currentUser = null;
 let currentProfile = null;
 
 const $ = id => document.getElementById(id);
 
-function today() {
+function today(){
   const d = new Date();
-  const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
-  return local.toISOString().slice(0, 10);
+  const local = new Date(d.getTime()-d.getTimezoneOffset()*60000);
+  return local.toISOString().slice(0,10);
 }
 
 $("year").textContent = new Date().getFullYear();
 $("logDate").value = today();
 
-function hideAll() {
-  ["homePage","authPage","clientDashboard","trainerDashboard"].forEach(id => {
+function scrollToSection(id){
+  $(id).scrollIntoView({behavior:"smooth"});
+}
+
+function hideAll(){
+  ["homePage","authPage","clientDashboard","trainerDashboard"].forEach(id=>{
     $(id).classList.add("hidden");
   });
 }
 
-function showHome() {
+function showHome(){
   hideAll();
   $("homePage").classList.remove("hidden");
+  $("headerActions").innerHTML='<button onclick="showLogin()">CLIENT LOGIN</button>';
 }
 
-function showLogin() {
+function showLogin(){
   hideAll();
   $("authPage").classList.remove("hidden");
   $("loginForm").classList.remove("hidden");
@@ -485,7 +408,7 @@ function showLogin() {
   $("authMessage").classList.add("hidden");
 }
 
-function showRegister() {
+function showRegister(){
   hideAll();
   $("authPage").classList.remove("hidden");
   $("registerForm").classList.remove("hidden");
@@ -495,390 +418,457 @@ function showRegister() {
   $("authMessage").classList.add("hidden");
 }
 
-function message(id, text, error=false) {
-  const el = $(id);
-  el.textContent = text;
-  el.className = error ? "error" : "success";
+function message(id,text,error=false){
+  const el=$(id);
+  el.textContent=text;
+  el.className=error?"error":"success";
 }
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[char]);
 }
 
-/* =====================================
-   AUTHENTICATION
-===================================== */
+function choosePackage(packageName){
+  $("enqPackage").value=packageName;
+  $("enqType").value=packageName.startsWith("Online")?"Online":"Offline";
+  scrollToSection("enquiry");
+}
 
-$("registerForm").addEventListener("submit", async event => {
+/* PUBLIC ENQUIRY */
+$("enquiryForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
-  const name = $("regName").value.trim();
-  const phone = $("regPhone").value.trim();
-  const email = $("regEmail").value.trim();
-  const password = $("regPassword").value;
-  const goal = $("regGoal").value;
+  const phone=$("enqPhone").value.trim();
+  if(!/^[0-9]{10}$/.test(phone)){
+    message("enquiryMessage","Enter a valid 10-digit mobile number.",true);
+    return;
+  }
 
-  if (!/^[0-9]{10}$/.test(phone)) {
+  const button=$("enquirySubmit");
+  button.disabled=true;
+  button.textContent="SUBMITTING...";
+
+  try{
+    const payload={
+      full_name:$("enqName").value.trim(),
+      phone,
+      email:$("enqEmail").value.trim()||null,
+      coaching_type:$("enqType").value,
+      package_name:$("enqPackage").value,
+      message:$("enqMessage").value.trim()||null
+    };
+
+    const {error}=await db.from("enquiries").insert(payload);
+    if(error) throw error;
+
+    message("enquiryMessage","Thank you! Your enquiry has been submitted. Our coach will contact you.");
+
+    const whatsappText=encodeURIComponent(
+      "Hello Coach, I submitted an enquiry.\nName: "+payload.full_name+
+      "\nPhone: "+payload.phone+
+      "\nPackage: "+payload.package_name
+    );
+
+    $("enquiryMessage").innerHTML=
+      "Thank you! Your enquiry has been submitted. "+
+      '<a class="whatsapp" target="_blank" rel="noopener" href="https://wa.me/919108800723?text='+whatsappText+'">CONTINUE ON WHATSAPP</a>';
+
+    $("enquiryForm").reset();
+  }catch(error){
+    message("enquiryMessage","Unable to submit enquiry: "+error.message,true);
+  }finally{
+    button.disabled=false;
+    button.textContent="SUBMIT ENQUIRY";
+  }
+});
+
+/* REGISTRATION: NEW ACCOUNTS REQUIRE APPROVAL */
+$("registerForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const name=$("regName").value.trim();
+  const phone=$("regPhone").value.trim();
+  const email=$("regEmail").value.trim();
+  const password=$("regPassword").value;
+  const goal=$("regGoal").value;
+
+  if(!/^[0-9]{10}$/.test(phone)){
     message("authMessage","Enter a valid 10-digit mobile number.",true);
     return;
   }
 
-  const button = $("registerForm").querySelector("button[type=submit]");
-  button.disabled = true;
-  button.textContent = "CREATING ACCOUNT...";
+  const button=$("registerForm").querySelector("button[type=submit]");
+  button.disabled=true;
+  button.textContent="CREATING ACCOUNT...";
 
-  try {
-    const { data, error } = await db.auth.signUp({
+  try{
+    const {data,error}=await db.auth.signUp({
       email,
       password,
-      options: {
-        data: {
-          full_name: name,
-          phone: phone,
-          fitness_goal: goal
-        }
-      }
+      options:{data:{full_name:name,phone,fitness_goal:goal}}
     });
 
-    if (error) throw error;
+    if(error) throw error;
 
-    if (data.session) {
-      currentUser = data.user;
-      await loadDashboard();
-    } else {
-      message(
-        "authMessage",
-        "Registration submitted. Check your email for the confirmation link, then log in."
-      );
-      $("registerForm").reset();
+    if(data.session){
+      await db.auth.signOut();
     }
-  } catch (error) {
+
+    currentUser=null;
+    currentProfile=null;
+    $("registerForm").reset();
+
+    message("authMessage",
+      "Registration received! Your account is awaiting Coach approval. You can log in after approval."
+    );
+  }catch(error){
     message("authMessage",error.message,true);
-  } finally {
-    button.disabled = false;
-    button.textContent = "CREATE CLIENT ACCOUNT";
+  }finally{
+    button.disabled=false;
+    button.textContent="CREATE CLIENT ACCOUNT";
   }
 });
 
-$("loginForm").addEventListener("submit", async event => {
+/* LOGIN */
+$("loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
-  const button = $("loginForm").querySelector("button[type=submit]");
-  button.disabled = true;
-  button.textContent = "LOGGING IN...";
+  const button=$("loginForm").querySelector("button[type=submit]");
+  button.disabled=true;
+  button.textContent="LOGGING IN...";
 
-  try {
-    const { data, error } = await db.auth.signInWithPassword({
-      email: $("loginEmail").value.trim(),
-      password: $("loginPassword").value
+  try{
+    const {data,error}=await db.auth.signInWithPassword({
+      email:$("loginEmail").value.trim(),
+      password:$("loginPassword").value
     });
+    if(error) throw error;
 
-    if (error) throw error;
-
-    currentUser = data.user;
+    currentUser=data.user;
     await loadDashboard();
-  } catch (error) {
+  }catch(error){
     message("authMessage",error.message,true);
-  } finally {
-    button.disabled = false;
-    button.textContent = "LOGIN TO DASHBOARD";
+  }finally{
+    button.disabled=false;
+    button.textContent="LOGIN TO DASHBOARD";
   }
 });
 
-/* =====================================
-   PROFILE AND ROLE
-===================================== */
-
-async function loadDashboard() {
+/* PROFILE AND ROLE */
+async function loadDashboard(){
   hideAll();
 
-  const { data: userData, error: userError } = await db.auth.getUser();
-
-  if (userError || !userData.user) {
+  const {data:userData,error:userError}=await db.auth.getUser();
+  if(userError||!userData.user){
     showLogin();
     return;
   }
 
-  currentUser = userData.user;
+  currentUser=userData.user;
 
-  const { data: profile, error } = await db
-    .from("profiles")
-    .select("*")
-    .eq("id", currentUser.id)
-    .maybeSingle();
+  const {data:profile,error}=await db.from("profiles")
+    .select("*").eq("id",currentUser.id).maybeSingle();
 
-  if (error) {
+  if(error){
     showLogin();
-    alert("Could not load profile: " + error.message);
+    alert("Could not load profile: "+error.message);
     return;
   }
 
-  currentProfile = profile;
+  if(!profile){
+    await db.auth.signOut();
+    currentUser=null;
+    showLogin();
+    message("authMessage","Your profile is not ready yet. Please contact the coach.",true);
+    return;
+  }
 
-  const role = profile?.role || "client";
+  currentProfile=profile;
+  const role=profile.role||"client";
 
-  if (role === "admin" || role === "trainer") {
+  if(role==="admin"||role==="trainer"){
     $("trainerDashboard").classList.remove("hidden");
+    $("headerActions").innerHTML='<button class="secondary" onclick="logout()">LOGOUT</button>';
     await loadTrainerDashboard();
-  } else {
-    $("clientDashboard").classList.remove("hidden");
-
-    const name =
-      profile?.full_name ||
-      currentUser.user_metadata?.full_name ||
-      currentUser.email;
-
-    $("clientName").textContent = name.toUpperCase();
-
-    await loadDailyProgress();
-    await loadMeals();
+    return;
   }
 
-  $("headerActions").innerHTML =
-    '<button class="secondary" onclick="logout()">LOGOUT</button>';
+  if(profile.account_status!=="approved"){
+    await db.auth.signOut();
+    currentUser=null;
+    currentProfile=null;
+    showLogin();
+    message("authMessage","Your account is awaiting Coach approval. Please contact 9108800723.",true);
+    return;
+  }
+
+  $("clientDashboard").classList.remove("hidden");
+  $("headerActions").innerHTML='<button class="secondary" onclick="logout()">LOGOUT</button>';
+
+  const name=profile.full_name||currentUser.user_metadata?.full_name||currentUser.email;
+  $("clientName").textContent=name.toUpperCase();
+
+  await loadDailyProgress();
+  await loadMeals();
 }
 
-/* =====================================
-   CLIENT DAILY PROGRESS
-===================================== */
+/* DAILY PROGRESS */
+function numberOrNull(id){
+  const value=$(id).value;
+  return value===""?null:Number(value);
+}
 
-$("dailyForm").addEventListener("submit", async event => {
+$("dailyForm").addEventListener("submit",async event=>{
   event.preventDefault();
+  if(!currentUser)return;
 
-  if (!currentUser) return;
-
-  const payload = {
-    user_id: currentUser.id,
-    log_date: $("logDate").value,
-    morning_weight_kg: numberOrNull("morningWeight"),
-    steps: numberOrNull("steps"),
-    water_ml: numberOrNull("water"),
-    protein_g: numberOrNull("protein"),
-    sleep_hours: numberOrNull("sleep"),
-    workout_completed: $("workout").value === "true",
-    notes: $("dailyNotes").value.trim()
+  const payload={
+    user_id:currentUser.id,
+    log_date:$("logDate").value,
+    morning_weight_kg:numberOrNull("morningWeight"),
+    steps:numberOrNull("steps"),
+    water_ml:numberOrNull("water"),
+    protein_g:numberOrNull("protein"),
+    sleep_hours:numberOrNull("sleep"),
+    workout_completed:$("workout").value==="true",
+    notes:$("dailyNotes").value.trim()
   };
 
-  try {
-    const { error } = await db
-      .from("daily_logs")
-      .upsert(payload, { onConflict: "user_id,log_date" });
-
-    if (error) throw error;
-
+  try{
+    const {error}=await db.from("daily_logs")
+      .upsert(payload,{onConflict:"user_id,log_date"});
+    if(error)throw error;
     message("dailyMessage","Daily progress saved successfully.");
     await loadDailyProgress();
-  } catch (error) {
-    message("dailyMessage","Unable to save: " + error.message,true);
+  }catch(error){
+    message("dailyMessage","Unable to save: "+error.message,true);
   }
 });
 
-function numberOrNull(id) {
-  const value = $(id).value;
-  return value === "" ? null : Number(value);
-}
+async function loadDailyProgress(){
+  const {data,error}=await db.from("daily_logs")
+    .select("*").eq("user_id",currentUser.id)
+    .eq("log_date",today()).maybeSingle();
 
-async function loadDailyProgress() {
-  const { data, error } = await db
-    .from("daily_logs")
-    .select("*")
-    .eq("user_id",currentUser.id)
-    .eq("log_date",today())
-    .maybeSingle();
+  if(error){console.error(error);return;}
 
-  if (error) {
-    console.error(error);
+  if(!data){
+    $("weightStat").textContent="-- kg";
+    $("stepsStat").textContent="--";
+    $("waterStat").textContent="-- ml";
+    $("proteinStat").textContent="-- g";
     return;
   }
 
-  if (!data) {
-    $("weightStat").textContent = "-- kg";
-    $("stepsStat").textContent = "--";
-    $("waterStat").textContent = "-- ml";
-    $("proteinStat").textContent = "-- g";
-    return;
-  }
+  $("weightStat").textContent=data.morning_weight_kg==null?"-- kg":data.morning_weight_kg+" kg";
+  $("stepsStat").textContent=data.steps??"--";
+  $("waterStat").textContent=(data.water_ml??"--")+" ml";
+  $("proteinStat").textContent=(data.protein_g??"--")+" g";
 
-  $("weightStat").textContent =
-    data.morning_weight_kg ?? "--" + " kg";
-
-  if (data.morning_weight_kg != null)
-    $("weightStat").textContent = data.morning_weight_kg + " kg";
-
-  $("stepsStat").textContent = data.steps ?? "--";
-  $("waterStat").textContent = (data.water_ml ?? "--") + " ml";
-  $("proteinStat").textContent = (data.protein_g ?? "--") + " g";
-
-  $("logDate").value = data.log_date || today();
-  $("morningWeight").value = data.morning_weight_kg ?? "";
-  $("steps").value = data.steps ?? "";
-  $("water").value = data.water_ml ?? "";
-  $("protein").value = data.protein_g ?? "";
-  $("sleep").value = data.sleep_hours ?? "";
-  $("workout").value = data.workout_completed ? "true" : "false";
-  $("dailyNotes").value = data.notes ?? "";
+  $("logDate").value=data.log_date||today();
+  $("morningWeight").value=data.morning_weight_kg??"";
+  $("steps").value=data.steps??"";
+  $("water").value=data.water_ml??"";
+  $("protein").value=data.protein_g??"";
+  $("sleep").value=data.sleep_hours??"";
+  $("workout").value=data.workout_completed?"true":"false";
+  $("dailyNotes").value=data.notes??"";
 }
 
-/* =====================================
-   MEAL TRACKING
-===================================== */
-
-$("mealForm").addEventListener("submit", async event => {
+/* MEAL TRACKING */
+$("mealForm").addEventListener("submit",async event=>{
   event.preventDefault();
+  if(!currentUser)return;
 
-  const payload = {
-    user_id: currentUser.id,
-    log_date: today(),
-    meal_type: $("mealType").value,
-    food_description: $("foodDescription").value.trim(),
-    calories: numberOrNull("mealCalories"),
-    protein_g: numberOrNull("mealProtein")
+  const payload={
+    user_id:currentUser.id,
+    log_date:today(),
+    meal_type:$("mealType").value,
+    food_description:$("foodDescription").value.trim(),
+    calories:numberOrNull("mealCalories"),
+    protein_g:numberOrNull("mealProtein")
   };
 
-  try {
-    const { error } = await db.from("meal_logs").insert(payload);
-    if (error) throw error;
-
+  try{
+    const {error}=await db.from("meal_logs").insert(payload);
+    if(error)throw error;
     $("mealForm").reset();
     message("mealMessage","Meal added successfully.");
     await loadMeals();
-  } catch (error) {
-    message("mealMessage","Unable to add meal: " + error.message,true);
+  }catch(error){
+    message("mealMessage","Unable to add meal: "+error.message,true);
   }
 });
 
-async function loadMeals() {
-  const { data, error } = await db
-    .from("meal_logs")
-    .select("*")
-    .eq("user_id",currentUser.id)
-    .eq("log_date",today())
-    .order("created_at",{ascending:false});
+async function loadMeals(){
+  const {data,error}=await db.from("meal_logs")
+    .select("*").eq("user_id",currentUser.id)
+    .eq("log_date",today()).order("created_at",{ascending:false});
 
-  if (error) {
-    $("mealList").textContent = "Meal history: " + error.message;
+  if(error){
+    $("mealList").textContent="Meal history: "+error.message;
     return;
   }
 
-  if (!data || data.length === 0) {
-    $("mealList").innerHTML = '<p class="muted">No meals recorded today.</p>';
+  if(!data||data.length===0){
+    $("mealList").innerHTML='<p class="muted">No meals recorded today.</p>';
     return;
   }
 
-  $("mealList").innerHTML = data.map(meal => `
+  $("mealList").innerHTML=data.map(meal=>`
     <div class="card" style="margin-top:10px">
       <strong>${escapeHTML(meal.meal_type)}</strong>
       <p>${escapeHTML(meal.food_description)}</p>
-      <small class="muted">
-        ${escapeHTML(meal.calories ?? 0)} calories |
-        ${escapeHTML(meal.protein_g ?? 0)} g protein
-      </small>
+      <small class="muted">${escapeHTML(meal.calories??0)} calories | ${escapeHTML(meal.protein_g??0)} g protein</small>
     </div>
   `).join("");
 }
 
-/* =====================================
-   TRAINER / ADMIN DASHBOARD
-===================================== */
+/* STAFF DASHBOARD */
+async function loadTrainerDashboard(){
+  $("staffMessage").classList.add("hidden");
+  $("enquiryStaffMessage").classList.add("hidden");
 
-async function loadTrainerDashboard() {
-  const staffMessage = $("staffMessage");
-  staffMessage.classList.add("hidden");
+  try{
+    const {data:clients,error:profileError}=await db.from("profiles")
+      .select("*").eq("role","client")
+      .order("created_at",{ascending:false}).limit(200);
 
-  try {
-    const { data: clients, error: profileError } = await db
-      .from("profiles")
-      .select("*")
-      .eq("role","client")
-      .order("created_at",{ascending:false})
-      .limit(200);
+    if(profileError)throw profileError;
 
-    if (profileError) throw profileError;
+    $("clientCount").textContent=clients.length;
+    const pending=clients.filter(c=>c.account_status!=="approved").length;
+    $("pendingCount").textContent=pending;
 
-    $("clientCount").textContent = clients.length;
+    $("clientTable").innerHTML=clients.map(client=>{
+      const status=client.account_status||"pending";
+      const actions=status==="approved"
+        ? '<button class="danger" onclick="setClientStatus(\''+client.id+'\',\'rejected\')">REJECT</button>'
+        : '<button onclick="setClientStatus(\''+client.id+'\',\'approved\')">APPROVE</button>'+
+          '<button class="danger" onclick="setClientStatus(\''+client.id+'\',\'rejected\')">REJECT</button>';
 
-    $("clientTable").innerHTML = clients.map(client => `
-      <tr>
-        <td>${escapeHTML(client.full_name || "Client")}</td>
-        <td>${escapeHTML(client.phone || "-")}</td>
-        <td>${escapeHTML(client.email || client.id)}</td>
+      return `<tr>
+        <td>${escapeHTML(client.full_name||"Client")}</td>
+        <td>${escapeHTML(client.phone||"-")}</td>
         <td>${escapeHTML(client.role)}</td>
-      </tr>
-    `).join("") || '<tr><td colspan="4">No clients found.</td></tr>';
+        <td>${escapeHTML(status)}</td>
+        <td>${actions}</td>
+      </tr>`;
+    }).join("")||'<tr><td colspan="5">No clients found.</td></tr>';
 
-    const { data: logs, error: logsError } = await db
-      .from("daily_logs")
-      .select("*")
-      .order("log_date",{ascending:false})
-      .limit(100);
+    await loadEnquiries();
 
-    if (logsError) throw logsError;
+    const {data:logs,error:logsError}=await db.from("daily_logs")
+      .select("*").order("log_date",{ascending:false}).limit(100);
 
-    $("logCount").textContent = logs.length;
+    if(logsError)throw logsError;
 
-    $("logsTable").innerHTML = logs.map(log => `
+    $("logCount").textContent=logs.length;
+    $("logsTable").innerHTML=logs.map(log=>`
       <tr>
         <td>${escapeHTML(log.log_date)}</td>
         <td>${escapeHTML(log.user_id)}</td>
-        <td>${escapeHTML(log.morning_weight_kg ?? "-")}</td>
-        <td>${escapeHTML(log.steps ?? "-")}</td>
-        <td>${escapeHTML(log.water_ml ?? "-")}</td>
-        <td>${log.workout_completed ? "Yes" : "No"}</td>
+        <td>${escapeHTML(log.morning_weight_kg??"-")}</td>
+        <td>${escapeHTML(log.steps??"-")}</td>
+        <td>${escapeHTML(log.water_ml??"-")}</td>
+        <td>${log.workout_completed?"Yes":"No"}</td>
       </tr>
-    `).join("") || '<tr><td colspan="6">No daily logs found.</td></tr>';
+    `).join("")||'<tr><td colspan="6">No daily logs found.</td></tr>';
 
-  } catch (error) {
-    staffMessage.textContent =
-      "Unable to load staff records: " + error.message;
-    staffMessage.classList.remove("hidden");
+  }catch(error){
+    $("staffMessage").textContent="Unable to load staff records: "+error.message;
+    $("staffMessage").classList.remove("hidden");
   }
 }
 
-/* =====================================
-   LOGOUT AND SESSION RESTORE
-===================================== */
+/* CLIENT APPROVAL */
+async function setClientStatus(id,status){
+  if(!["approved","rejected"].includes(status))return;
 
-async function logout() {
-  const { error } = await db.auth.signOut();
+  const confirmText=status==="approved"
+    ?"Approve this client account?"
+    :"Reject this client account?";
 
-  if (error) {
-    alert(error.message);
-    return;
+  if(!confirm(confirmText))return;
+
+  try{
+    const {error}=await db.from("profiles")
+      .update({account_status:status}).eq("id",id);
+
+    if(error)throw error;
+
+    alert("Client status updated: "+status);
+    await loadTrainerDashboard();
+  }catch(error){
+    alert("Could not update client: "+error.message);
   }
+}
 
-  currentUser = null;
-  currentProfile = null;
-  $("headerActions").innerHTML =
-    '<button onclick="showLogin()">CLIENT LOGIN</button>';
+/* ENQUIRY MANAGEMENT */
+async function loadEnquiries(){
+  const {data,error}=await db.from("enquiries")
+    .select("*").order("created_at",{ascending:false}).limit(200);
 
+  if(error)throw error;
+
+  $("enquiryCount").textContent=data.filter(e=>e.status==="New").length;
+
+  $("enquiryTable").innerHTML=data.map(enquiry=>{
+    const whatsapp="https://wa.me/91"+encodeURIComponent(enquiry.phone);
+    const options=["New","Contacted","Converted","Closed"].map(status=>
+      `<option value="${status}" ${enquiry.status===status?"selected":""}>${status}</option>`
+    ).join("");
+
+    return `<tr>
+      <td>${escapeHTML(enquiry.full_name)}</td>
+      <td>${escapeHTML(enquiry.phone)}</td>
+      <td>${escapeHTML(enquiry.package_name)}</td>
+      <td>${escapeHTML(enquiry.message||"-")}</td>
+      <td><select class="small-select" onchange="updateEnquiryStatus(${Number(enquiry.id)},this.value)">${options}</select></td>
+      <td><a class="whatsapp" style="margin:0;padding:8px" target="_blank" rel="noopener" href="${whatsapp}">CHAT</a></td>
+    </tr>`;
+  }).join("")||'<tr><td colspan="6">No enquiries yet.</td></tr>';
+}
+
+async function updateEnquiryStatus(id,status){
+  if(!["New","Contacted","Converted","Closed"].includes(status))return;
+
+  try{
+    const {error}=await db.from("enquiries")
+      .update({status}).eq("id",id);
+    if(error)throw error;
+    await loadEnquiries();
+  }catch(error){
+    alert("Unable to update enquiry: "+error.message);
+  }
+}
+
+/* LOGOUT AND SESSION RESTORE */
+async function logout(){
+  const {error}=await db.auth.signOut();
+  if(error){alert(error.message);return;}
+
+  currentUser=null;
+  currentProfile=null;
   showHome();
 }
 
-db.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT") {
-    currentUser = null;
-    currentProfile = null;
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    currentUser=null;
+    currentProfile=null;
   }
 });
 
-async function startApp() {
-  const { data, error } = await db.auth.getSession();
+async function startApp(){
+  const {data,error}=await db.auth.getSession();
+  if(error){console.error(error);showHome();return;}
 
-  if (error) {
-    console.error(error);
-    showHome();
-    return;
-  }
-
-  if (data.session) {
+  if(data.session){
     await loadDashboard();
-  } else {
+  }else{
     showHome();
   }
 }
