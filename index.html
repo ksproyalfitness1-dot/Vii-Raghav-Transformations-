@@ -233,7 +233,7 @@ $("publicReviewForm").addEventListener("submit",async e=>{
 async function loadPublicReviews(){
  const {data,error}=await db.from("testimonials").select("client_display_name,rating,testimonial,created_at").eq("status","approved").eq("public_approved",true).order("created_at",{ascending:false}).limit(20);
  if(error){$("publicReviews").innerHTML='<p class="muted">Reviews temporarily unavailable.</p>';return}
- $("publicReviews").innerHTML=!data?.length?'<p class="muted">Be the first to share your experience.</p>':data.map(r=>`<div class="card"><div style="color:var(--red);font-size:20px">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p>${escapeHTML(r.testimonial)}</p><p style="margin-top:12px;color:#fff;font-weight:800">— ${escapeHTML(r.client_display_name||"Anonymous")}</p></div>`).join("")
+ $("publicReviews").innerHTML=!data?.length?'<p class="muted">Be the first to share your experience.</p>':data.map(r=>`<div class="card"><div style="color:#f5b942;font-size:22px;letter-spacing:3px">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p>${escapeHTML(r.testimonial)}</p><p style="margin-top:12px;color:#fff;font-weight:800">— ${escapeHTML(r.client_display_name||"Anonymous")}</p></div>`).join("")
 }
 
 /* FEATURE 7: STAFF DASHBOARD + CLIENT MANAGEMENT */
