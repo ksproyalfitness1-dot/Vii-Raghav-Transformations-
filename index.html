@@ -11,7 +11,7 @@
 :root{--red:#e21b35;--black:#090909;--panel:#151515;--white:#fff;--muted:#aaa;--border:#303030}
 *{box-sizing:border-box;margin:0;padding:0}body{background:var(--black);color:var(--white);font-family:Montserrat,sans-serif}
 header{padding:17px 6%;display:flex;justify-content:space-between;align-items:center;background:#080808;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
-.logo{font-family:"Bebas Neue";font-size:32px;letter-spacing:2px}.logo span,h2 span,.hero h1 spancolor:var(--red)}
+.logo{font-family:"Bebas Neue";font-size:32px;letter-spacing:2px}.logo span,h2 span,.hero h1 span{color:var(--red)}
 button{cursor:pointer;border:0;padding:13px 20px;font-weight:800;background:var(--red);color:white;border-radius:3px;font-family:inherit;margin:3px}button:hover{opacity:.85}button:disabled{opacity:.5;cursor:not-allowed}button.secondary{background:#292929}button.danger{background:#7e1725}
 input,select,textarea{width:100%;padding:13px;background:#202020;border:1px solid #393939;color:white;border-radius:4px;font:inherit;margin-top:7px}
 input[type=checkbox]{width:auto}label{display:block;font-size:12px;color:#bbb;font-weight:700;margin-top:14px}
@@ -82,7 +82,9 @@ footer{background:#050505;text-align:center;padding:30px;color:#888;font-size:12
 <label>Your review</label><textarea id="publicReviewText" maxlength="1000" required placeholder="Write your genuine experience..."></textarea>
 <button id="publicReviewSubmit" type="submit">SUBMIT REVIEW</button>
 </form><p id="publicReviewMessage"></p></div></section>
-</main><section id="authPage" class="auth-layout hidden"><div class="auth-card">
+</main>
+
+<section id="authPage" class="auth-layout hidden"><div class="auth-card">
   <div class="logo">VII<span>RAGHAV</span></div><div class="tabs"><button id="loginTab" onclick="showLogin()">LOGIN</button><button id="registerTab" class="secondary" onclick="showRegister()">REGISTER</button></div>
   <form id="loginForm"><h2>CLIENT <span>LOGIN</span></h2><label>Email</label><input id="loginEmail" type="email" required placeholder="Enter email"><label>Password</label><input id="loginPassword" type="password" required placeholder="Enter password"><button type="submit">LOGIN TO DASHBOARD</button><button type="button" class="secondary" style="width:100%;margin-top:10px" onclick="forgotPassword()">FORGOT PASSWORD?</button></form>
   <form id="resetPasswordForm" class="hidden"><h2>RESET <span>PASSWORD</span></h2><label>New password</label><input id="newPassword" type="password" minlength="8" required><button type="submit">UPDATE PASSWORD</button></form>
@@ -153,7 +155,9 @@ const b=$("enquirySubmit");b.disabled=true;b.textContent="SUBMITTING...";
 try{const p={full_name:$("enqName").value.trim(),phone,email:$("enqEmail").value.trim()||null,coaching_type:$("enqType").value,package_name:$("enqPackage").value,message:$("enqMessage").value.trim()||null};
 const {error}=await db.from("enquiries").insert(p);if(error)throw error;
 $("enquiryForm").reset();$("enquiryMessage").textContent="Thank you! Your enquiry has been submitted. Our coach will contact you.";
-}catch(err){message("enquiryMessage","Unable to submit enquiry: "+err.message,true)}finally{b.disabled=false;b.textContent="SUBMIT ENQUIRY"}});/* FEATURE 2: CLIENT REGISTRATION + FEATURE 4: APPROVAL */
+}catch(err){message("enquiryMessage","Unable to submit enquiry: "+err.message,true)}finally{b.disabled=false;b.textContent="SUBMIT ENQUIRY"}});
+
+/* FEATURE 2: CLIENT REGISTRATION + FEATURE 4: APPROVAL */
 $("registerForm").addEventListener("submit",async e=>{e.preventDefault();const name=$("regName").value.trim(),phone=$("regPhone").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value,goal=$("regGoal").value;
 if(!/^[0-9]{10}$/.test(phone)){message("authMessage","Enter a valid 10-digit mobile number.",true);return}
 const b=$("registerForm").querySelector('button[type="submit"]');b.disabled=true;
@@ -233,7 +237,7 @@ $("publicReviewForm").addEventListener("submit",async e=>{
 async function loadPublicReviews(){
  const {data,error}=await db.from("testimonials").select("client_display_name,rating,testimonial,created_at").eq("status","approved").eq("public_approved",true).order("created_at",{ascending:false}).limit(20);
  if(error){$("publicReviews").innerHTML='<p class="muted">Reviews temporarily unavailable.</p>';return}
- $("publicReviews").innerHTML=!data?.length?'<p class="muted">Be the first to share your experience.</p>':data.map(r=>`<div class="card"><div style="color:#f5b942;font-size:22px;letter-spacing:3px">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p>${escapeHTML(r.testimonial)}</p><p style="margin-top:12px;color:#fff;font-weight:800">— ${escapeHTML(r.client_display_name||"Anonymous")}</p></div>`).join("")
+ $("publicReviews").innerHTML=!data?.length?'<p class="muted">Be the first to share your experience.</p>':data.map(r=>`<div class="card"><div style="color:var(--red);font-size:20px">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p>${escapeHTML(r.testimonial)}</p><p style="margin-top:12px;color:#fff;font-weight:800">— ${escapeHTML(r.client_display_name||"Anonymous")}</p></div>`).join("")
 }
 
 /* FEATURE 7: STAFF DASHBOARD + CLIENT MANAGEMENT */
