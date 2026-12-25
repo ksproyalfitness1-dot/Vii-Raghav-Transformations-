@@ -69,10 +69,20 @@ footer{background:#050505;text-align:center;padding:30px;color:#888;font-size:12
     </form><p id="enquiryMessage"></p><p class="muted" style="margin-top:15px">You can also contact the coach directly.</p><a class="whatsapp" href="https://wa.me/919108800723" target="_blank" rel="noopener">CHAT ON WHATSAPP</a></div>
   </section>
   <section><h2>READY TO <span>TRANSFORM?</span></h2><p class="muted">Your journey starts with one decision. Contact us today.</p><br><button onclick="scrollToSection('enquiry')">CONTACT COACH</button></section>
-  <section style="background:#111"><h2>CLIENT <span>EXPERIENCES.</span></h2><div id="publicReviews" class="grid"><p class="muted">Loading approved reviews...</p></div></section>
-</main>
-
-<section id="authPage" class="auth-layout hidden"><div class="auth-card">
+  <section style="background:#111" id="client-experiences">
+<h2>CLIENT <span>EXPERIENCES.</span></h2>
+<p class="muted">Genuine feedback from people who have shared their experience with ViiRaghav Transformations.</p>
+<div id="publicReviews" class="grid" style="margin-top:20px"><p class="muted">Loading approved reviews...</p></div>
+<div class="card" style="max-width:650px;margin:28px auto 0">
+<h3>SHARE YOUR EXPERIENCE</h3>
+<p class="muted">Anyone can submit a review. Reviews appear here after coach approval.</p>
+<form id="publicReviewForm">
+<label>Your name (or write Anonymous)</label><input id="publicReviewerName" maxlength="80" required placeholder="Your name">
+<label>Your rating</label><select id="publicReviewRating" required><option value="5">★★★★★ - 5 stars</option><option value="4">★★★★ - 4 stars</option><option value="3">★★★ - 3 stars</option><option value="2">★★ - 2 stars</option><option value="1">★ - 1 star</option></select>
+<label>Your review</label><textarea id="publicReviewText" maxlength="1000" required placeholder="Write your genuine experience..."></textarea>
+<button id="publicReviewSubmit" type="submit">SUBMIT REVIEW</button>
+</form><p id="publicReviewMessage"></p></div></section>
+</main><section id="authPage" class="auth-layout hidden"><div class="auth-card">
   <div class="logo">VII<span>RAGHAV</span></div><div class="tabs"><button id="loginTab" onclick="showLogin()">LOGIN</button><button id="registerTab" class="secondary" onclick="showRegister()">REGISTER</button></div>
   <form id="loginForm"><h2>CLIENT <span>LOGIN</span></h2><label>Email</label><input id="loginEmail" type="email" required placeholder="Enter email"><label>Password</label><input id="loginPassword" type="password" required placeholder="Enter password"><button type="submit">LOGIN TO DASHBOARD</button><button type="button" class="secondary" style="width:100%;margin-top:10px" onclick="forgotPassword()">FORGOT PASSWORD?</button></form>
   <form id="resetPasswordForm" class="hidden"><h2>RESET <span>PASSWORD</span></h2><label>New password</label><input id="newPassword" type="password" minlength="8" required><button type="submit">UPDATE PASSWORD</button></form>
@@ -108,7 +118,7 @@ footer{background:#050505;text-align:center;padding:30px;color:#888;font-size:12
   <div class="card"><h2>NEW <span>ENQUIRIES</span></h2><p class="muted">Contact prospective clients and update enquiry status.</p><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Package</th><th>Message</th><th>Status</th><th>WhatsApp</th></tr></thead><tbody id="enquiryTable"></tbody></table></div><p id="enquiryStaffMessage" class="notice hidden"></p></div>
   <div class="card"><h2>CLIENT <span>APPROVAL</span></h2><p class="muted">Approve clients after confirming their coaching package and payment arrangements.</p><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody id="clientTable"></tbody></table></div><p id="staffMessage" class="notice hidden"></p></div>
   <div class="card"><h2>RECENT <span>DAILY LOGS</span></h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Client ID</th><th>Weight</th><th>Steps</th><th>Water</th><th>Workout</th></tr></thead><tbody id="logsTable"></tbody></table></div></div>
-  <div class="card"><h2>REVIEW <span>APPROVAL</span></h2><div class="table-wrap"><table><thead><tr><th>Client ID</th><th>Review</th><th>Rating</th><th>Action</th></tr></thead><tbody id="reviewApprovalTable"></tbody></table></div></div>
+  <div class="card"><h2>REVIEW <span>APPROVAL</span></h2><p class="muted">Review submissions from website visitors and clients.</p><div class="table-wrap"><table><thead><tr><th>Name</th><th>Review</th><th>Rating</th><th>Action</th></tr></thead><tbody id="reviewApprovalTable"></tbody></table></div></div>
   <div class="card"><h2>PHOTO <span>APPROVAL</span></h2><div id="photoApprovalList"></div></div>
   <div class="card"><h2>CREATE <span>DIET PLAN</span></h2><form id="dietPlanForm">
     <label>Choose client</label><select id="dietClient" required><option value="">Select client</option></select><label>Diet plan title</label><input id="dietTitle" required placeholder="Example: Fat loss diet plan">
@@ -143,9 +153,7 @@ const b=$("enquirySubmit");b.disabled=true;b.textContent="SUBMITTING...";
 try{const p={full_name:$("enqName").value.trim(),phone,email:$("enqEmail").value.trim()||null,coaching_type:$("enqType").value,package_name:$("enqPackage").value,message:$("enqMessage").value.trim()||null};
 const {error}=await db.from("enquiries").insert(p);if(error)throw error;
 $("enquiryForm").reset();$("enquiryMessage").textContent="Thank you! Your enquiry has been submitted. Our coach will contact you.";
-}catch(err){message("enquiryMessage","Unable to submit enquiry: "+err.message,true)}finally{b.disabled=false;b.textContent="SUBMIT ENQUIRY"}});
-
-/* FEATURE 2: CLIENT REGISTRATION + FEATURE 4: APPROVAL */
+}catch(err){message("enquiryMessage","Unable to submit enquiry: "+err.message,true)}finally{b.disabled=false;b.textContent="SUBMIT ENQUIRY"}});/* FEATURE 2: CLIENT REGISTRATION + FEATURE 4: APPROVAL */
 $("registerForm").addEventListener("submit",async e=>{e.preventDefault();const name=$("regName").value.trim(),phone=$("regPhone").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value,goal=$("regGoal").value;
 if(!/^[0-9]{10}$/.test(phone)){message("authMessage","Enter a valid 10-digit mobile number.",true);return}
 const b=$("registerForm").querySelector('button[type="submit"]');b.disabled=true;
@@ -208,10 +216,25 @@ $("photoForm").reset();message("photoMessage","Photo uploaded privately and sent
 async function loadMyPhotos(){const {data,error}=await db.from("progress_photos").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});if(error){$("myPhotos").textContent=error.message;return}
 $("myPhotos").innerHTML=!data?.length?'<p class="muted">No photos uploaded yet.</p>':data.map(p=>`<div class="card"><b>${escapeHTML(p.photo_type)}</b><p>Status: ${escapeHTML(p.approval_status)}</p><p>Public consent: ${p.is_public?"Yes":"No"}</p></div>`).join("")}
 
-/* FEATURE 13: CLIENT REVIEWS + COACH MODERATION */
-$("reviewForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser)return;try{const {error}=await db.from("testimonials").insert({user_id:currentUser.id,rating:Number($("reviewRating").value),review_text:$("reviewText").value.trim(),status:"pending"});if(error)throw error;$("reviewForm").reset();message("reviewMessage","Review submitted and awaiting coach approval.")}catch(err){message("reviewMessage",err.message,true)}});
-async function loadPublicReviews(){const {data,error}=await db.from("testimonials").select("rating,review_text,created_at").eq("status","approved").order("created_at",{ascending:false}).limit(20);if(error){$("publicReviews").innerHTML='<p class="muted">Reviews temporarily unavailable.</p>';return}
-$("publicReviews").innerHTML=!data?.length?'<p class="muted">Be the first to share your experience.</p>':data.map(r=>`<div class="card"><div style="color:var(--red);font-size:20px">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p>${escapeHTML(r.review_text)}</p></div>`).join("")}
+/* FEATURE 13: PUBLIC REVIEWS + COACH MODERATION */
+$("reviewForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser)return;try{const {error}=await db.from("testimonials").insert({user_id:currentUser.id,client_display_name:currentProfile?.full_name||"Client",rating:Number($("reviewRating").value),testimonial:$("reviewText").value.trim(),status:"pending",public_approved:false});if(error)throw error;$("reviewForm").reset();message("reviewMessage","Review submitted and awaiting coach approval.")}catch(err){message("reviewMessage",err.message,true)}});
+
+$("publicReviewForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=$("publicReviewSubmit");btn.disabled=true;btn.textContent="SUBMITTING...";
+ const reviewerName=$("publicReviewerName").value.trim(),reviewText=$("publicReviewText").value.trim();
+ try{
+  if(reviewerName.length<2||reviewText.length<5)throw new Error("Please enter a name and a review of at least 5 characters.");
+  const {error}=await db.from("testimonials").insert({user_id:currentUser?.id||null,client_display_name:reviewerName,rating:Number($("publicReviewRating").value),testimonial:reviewText,status:"pending",public_approved:false});
+  if(error)throw error;$("publicReviewForm").reset();message("publicReviewMessage","Thank you! Your review was submitted and will appear in Client Experiences after coach approval.");
+ }catch(err){message("publicReviewMessage",err.message,true)}
+ finally{btn.disabled=false;btn.textContent="SUBMIT REVIEW"}
+});
+
+async function loadPublicReviews(){
+ const {data,error}=await db.from("testimonials").select("client_display_name,rating,testimonial,created_at").eq("status","approved").eq("public_approved",true).order("created_at",{ascending:false}).limit(20);
+ if(error){$("publicReviews").innerHTML='<p class="muted">Reviews temporarily unavailable.</p>';return}
+ $("publicReviews").innerHTML=!data?.length?'<p class="muted">Be the first to share your experience.</p>':data.map(r=>`<div class="card"><div style="color:var(--red);font-size:20px">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p>${escapeHTML(r.testimonial)}</p><p style="margin-top:12px;color:#fff;font-weight:800">— ${escapeHTML(r.client_display_name||"Anonymous")}</p></div>`).join("")
+}
 
 /* FEATURE 7: STAFF DASHBOARD + CLIENT MANAGEMENT */
 async function loadTrainerDashboard(){$("staffMessage").classList.add("hidden");try{
@@ -233,8 +256,8 @@ async function updateEnquiryStatus(id,status){if(!["New","Contacted","Converted"
 
 /* REVIEW MODERATION */
 async function loadReviewApprovals(){const {data,error}=await db.from("testimonials").select("*").eq("status","pending").order("created_at",{ascending:false});if(error)throw error;
-$("reviewApprovalTable").innerHTML=(data||[]).map(r=>`<tr><td>${escapeHTML(r.user_id)}</td><td>${escapeHTML(r.review_text)}</td><td>${escapeHTML(r.rating)}</td><td><button onclick="moderateReview('${r.id}','approved')">APPROVE</button><button class="danger" onclick="moderateReview('${r.id}','rejected')">REJECT</button></td></tr>`).join("")||'<tr><td colspan="4">No pending reviews.</td></tr>'}
-async function moderateReview(id,status){const {error}=await db.from("testimonials").update({status}).eq("id",id);if(error){alert(error.message);return}await loadReviewApprovals();await loadPublicReviews()}
+$("reviewApprovalTable").innerHTML=(data||[]).map(r=>`<tr><td>${escapeHTML(r.client_display_name||"Anonymous")}</td><td>${escapeHTML(r.testimonial)}</td><td>${escapeHTML(r.rating)}</td><td><button onclick="moderateReview('${r.id}','approved')">APPROVE</button><button class="danger" onclick="moderateReview('${r.id}','rejected')">REJECT</button></td></tr>`).join("")||'<tr><td colspan="4">No pending reviews.</td></tr>'}
+async function moderateReview(id,status){const {error}=await db.from("testimonials").update({status,public_approved:status==="approved"}).eq("id",id);if(error){alert(error.message);return}await loadReviewApprovals();await loadPublicReviews()}
 
 /* PHOTO MODERATION - PRIVATE SIGNED URL PREVIEW */
 async function loadPhotoApprovals(){const {data,error}=await db.from("progress_photos").select("*").eq("approval_status","pending").order("created_at",{ascending:false});if(error)throw error;
